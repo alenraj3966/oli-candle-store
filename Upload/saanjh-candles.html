@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saanjh — Maison de Bougies | Luxury Hand-Poured Candles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sand:#F6EFE2; --ivory:#FDF9F2; --crimson:#8B1E24; --crimson-d:#631216;
+  --gold:#C59B43; --gold-l:#E3C98E; --ink:#2B1A14; --muted:#7A6455;
+  --line:rgba(139,30,36,.14); --line-gold:rgba(197,155,67,.45);
+  --serif:"Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --sans:"Jost", "Helvetica Neue", Arial, sans-serif;
+  --radius:14px; --shadow:0 18px 40px -22px rgba(99,18,22,.45);
+  --ease:cubic-bezier(.22,.8,.26,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--ivory);color:var(--ink);font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font:inherit;color:inherit}
+img,svg{display:block}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1200px,92vw);margin-inline:auto}
+.serif{font-family:var(--serif)}
+.eyebrow{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:500}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;letter-spacing:.01em}
+.gold-rule{display:flex;align-items:center;gap:12px;color:var(--gold)}
+.gold-rule::before,.gold-rule::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 30px;border-radius:999px;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;transition:all .35s var(--ease);white-space:nowrap}
+.btn-primary{background:var(--crimson);color:var(--ivory);box-shadow:0 10px 24px -12px rgba(99,18,22,.7)}
+.btn-primary:hover{background:var(--crimson-d);transform:translateY(-1px)}
+.btn-gold{background:linear-gradient(135deg,#D8B464,var(--gold) 55%,#A57E2E);color:var(--crimson-d)}
+.btn-gold:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn-outline{border:1px solid var(--crimson);color:var(--crimson)}
+.btn-outline:hover{background:var(--crimson);color:var(--ivory)}
+.btn-ghost-light{border:1px solid rgba(253,249,242,.5);color:var(--ivory)}
+.btn-ghost-light:hover{background:var(--ivory);color:var(--crimson-d)}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.6;pointer-events:none}
+.spinner{width:16px;height:16px;border:2px solid rgba(253,249,242,.35);border-top-color:var(--ivory);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- Header ---------- */
+.announce{background:var(--crimson-d);color:var(--gold-l);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;text-align:center;padding:9px 12px}
+header.site{position:sticky;top:0;z-index:40;background:rgba(253,249,242,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px}
+.nav-links{display:flex;gap:34px;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase}
+.nav-links a{position:relative;padding:6px 0;color:var(--muted);transition:color .3s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--gold);transition:width .35s var(--ease)}
+.nav-links a:hover,.nav-links a.active{color:var(--crimson)}
+.nav-links a.active::after,.nav-links a:hover::after{width:100%}
+.logo{text-align:center;line-height:1}
+.logo b{display:block;font-family:var(--serif);font-size:2rem;font-weight:600;letter-spacing:.32em;color:var(--crimson);padding-left:.32em}
+.logo small{font-size:.56rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold)}
+.nav-actions{display:flex;justify-content:flex-end;gap:8px}
+.icon-btn{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--crimson);transition:background .3s}
+.icon-btn:hover{background:var(--sand)}
+.badge{position:absolute;top:3px;right:1px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:var(--crimson);color:var(--ivory);font-size:.66rem;display:grid;place-items:center;font-weight:600;border:2px solid var(--ivory)}
+.badge.bump{animation:bump .5s var(--ease)}
+@keyframes bump{40%{transform:scale(1.35)}}
+.menu-btn{display:none}
+.mobile-nav{display:none}
+
+/* ---------- Candle SVG ---------- */
+.flame{transform-origin:100px 66px;animation:flicker 2.6s ease-in-out infinite}
+.glow{animation:breathe 3.2s ease-in-out infinite;transform-origin:100px 50px}
+@keyframes flicker{0%,100%{transform:scale(1,1) rotate(0)}25%{transform:scale(.96,1.05) rotate(-2deg)}50%{transform:scale(1.03,.95) rotate(1.5deg)}75%{transform:scale(.98,1.03) rotate(-1deg)}}
+@keyframes breathe{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 75% 40%,#A3262D 0%,var(--crimson) 35%,var(--crimson-d) 75%,#4A0D10 100%);color:var(--ivory)}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 119px,rgba(197,155,67,.07) 119px 120px);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:40px;min-height:620px;padding:70px 0}
+.hero h1{font-size:clamp(2.8rem,6vw,5.2rem);font-weight:400;margin:18px 0 22px}
+.hero h1 em{color:var(--gold-l);font-style:italic}
+.hero p.lead{max-width:470px;color:rgba(253,249,242,.78);font-weight:300;font-size:1.05rem;margin-bottom:36px}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:42px;margin-top:52px;padding-top:28px;border-top:1px solid rgba(197,155,67,.3)}
+.hero-stats b{display:block;font-family:var(--serif);font-size:2rem;font-weight:500;color:var(--gold-l);line-height:1}
+.hero-stats span{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(253,249,242,.6)}
+.showcase{position:relative;height:520px;display:grid;place-items:center}
+.arch{position:absolute;width:min(380px,80%);height:470px;border:1px solid var(--line-gold);border-radius:200px 200px 0 0;bottom:20px}
+.arch::after{content:"";position:absolute;inset:14px;border:1px solid rgba(197,155,67,.2);border-radius:190px 190px 0 0}
+.pedestal{position:absolute;bottom:20px;width:min(460px,95%);height:58px;background:linear-gradient(180deg,#E9DCC3,#CDB78F);border-radius:50%/40%;box-shadow:0 30px 50px -20px rgba(0,0,0,.6)}
+.pedestal::before{content:"";position:absolute;inset:0 0 auto;height:30px;border-radius:50%;background:linear-gradient(180deg,#F6EFE2,#E5D6BB)}
+.sc-candle{position:absolute;bottom:44px}
+.sc-main{width:260px;z-index:3}
+.sc-left{width:170px;left:4%;bottom:52px;z-index:2;opacity:.95}
+.sc-right{width:150px;right:6%;bottom:52px;z-index:2;opacity:.95}
+.float-tag{position:absolute;z-index:4;background:rgba(253,249,242,.95);color:var(--ink);border-radius:12px;padding:12px 16px;font-size:.78rem;box-shadow:var(--shadow);border:1px solid var(--line-gold);animation:float 5s ease-in-out infinite}
+.float-tag b{display:block;font-family:var(--serif);font-size:1.15rem;color:var(--crimson)}
+.float-tag.t1{top:70px;left:0}
+.float-tag.t2{top:180px;right:-6px;animation-delay:-2.5s}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+/* ---------- Sections ---------- */
+section.block{padding:96px 0}
+.section-head{text-align:center;max-width:640px;margin:0 auto 54px}
+.section-head h2{font-size:clamp(2.1rem,4vw,3.1rem);margin:12px 0 14px;color:var(--crimson-d)}
+.section-head p{color:var(--muted);font-weight:300}
+.highlights{background:var(--sand);border-block:1px solid var(--line)}
+.hl-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.hl{padding:38px 26px;text-align:center;border-right:1px solid var(--line)}
+.hl:last-child{border-right:none}
+.hl-icon{width:54px;height:54px;margin:0 auto 16px;border-radius:50%;border:1px solid var(--line-gold);display:grid;place-items:center;color:var(--gold)}
+.hl h3{font-size:1.3rem;color:var(--crimson-d);margin-bottom:6px}
+.hl p{font-size:.86rem;color:var(--muted);font-weight:300}
+
+/* Categories */
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cat-tile{position:relative;border-radius:var(--radius);overflow:hidden;min-height:320px;padding:30px;display:flex;flex-direction:column;justify-content:flex-end;color:var(--ivory);isolation:isolate;transition:transform .5s var(--ease)}
+.cat-tile:hover{transform:translateY(-6px)}
+.cat-tile .bg{position:absolute;inset:0;z-index:-1}
+.cat-tile .cat-candle{position:absolute;width:150px;top:22px;right:20px;z-index:-1;transition:transform .6s var(--ease)}
+.cat-tile:hover .cat-candle{transform:scale(1.06) rotate(-2deg)}
+.cat-tile h3{font-size:2.2rem}
+.cat-tile p{font-size:.86rem;opacity:.85;font-weight:300;max-width:240px}
+.cat-tile .go{margin-top:14px;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-l);display:flex;align-items:center;gap:8px}
+
+/* ---------- Product cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.grid.cols-3{grid-template-columns:repeat(3,1fr)}
+.card{position:relative;background:var(--ivory);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .3s}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--line-gold)}
+.card-media{position:relative;aspect-ratio:1/1.02;background:radial-gradient(80% 70% at 50% 35%,#FFF8EC,var(--sand));display:grid;place-items:center;overflow:hidden}
+.card-media svg{width:66%;transition:transform .6s var(--ease)}
+.card:hover .card-media svg{transform:scale(1.05)}
+.burn-badge{position:absolute;top:14px;left:14px;display:flex;align-items:center;gap:6px;background:var(--crimson);color:var(--ivory);font-size:.68rem;letter-spacing:.08em;padding:6px 11px;border-radius:99px;font-weight:500}
+.burn-badge svg{width:12px;height:12px}
+.best-tag{position:absolute;top:14px;right:14px;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--crimson-d);background:var(--gold-l);padding:5px 10px;border-radius:99px;font-weight:600}
+.card-body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.card-cat{font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.card h3{font-size:1.38rem;color:var(--crimson-d);margin:5px 0 4px}
+.card-notes{font-size:.8rem;color:var(--muted);font-weight:300;margin-bottom:14px}
+.card-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price{font-family:var(--serif);font-size:1.35rem;font-weight:600;color:var(--ink)}
+.price small{font-family:var(--sans);font-size:.7rem;color:var(--muted);font-weight:400;margin-right:3px}
+.quick-add{width:42px;height:42px;border-radius:50%;border:1px solid var(--crimson);color:var(--crimson);display:grid;place-items:center;transition:all .3s}
+.quick-add:hover{background:var(--crimson);color:var(--ivory);transform:rotate(90deg)}
+.stars{color:var(--gold);font-size:.8rem;letter-spacing:1px}
+
+/* ---------- Shop ---------- */
+.page-hero{background:var(--sand);border-bottom:1px solid var(--line);padding:56px 0 46px;text-align:center}
+.page-hero h1{font-size:clamp(2.4rem,5vw,3.6rem);color:var(--crimson-d);margin:10px 0 8px}
+.page-hero p{color:var(--muted);font-weight:300}
+.crumbs{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.crumbs a:hover{color:var(--crimson)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin:40px 0 30px}
+.pills{display:flex;gap:10px;flex-wrap:wrap}
+.pill{padding:10px 20px;border-radius:99px;border:1px solid var(--line-gold);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);transition:all .3s;display:flex;align-items:center;gap:8px;background:var(--ivory)}
+.pill:hover{border-color:var(--crimson);color:var(--crimson)}
+.pill.active{background:var(--crimson);border-color:var(--crimson);color:var(--ivory)}
+.pill .count{font-size:.66rem;background:rgba(197,155,67,.2);border-radius:99px;padding:1px 7px}
+.pill.active .count{background:rgba(253,249,242,.2)}
+.select{appearance:none;padding:11px 40px 11px 18px;border:1px solid var(--line-gold);border-radius:99px;background:var(--ivory) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238B1E24' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 16px center;font-size:.82rem;color:var(--ink);cursor:pointer}
+.result-count{font-size:.82rem;color:var(--muted)}
+.fade-in{animation:fadeUp .6s var(--ease) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ---------- Product detail ---------- */
+.pdp{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;padding:40px 0 90px}
+.pdp-visual{position:sticky;top:100px;align-self:start;border-radius:22px;background:radial-gradient(70% 60% at 50% 38%,#FFF7E8,var(--sand) 70%);border:1px solid var(--line);aspect-ratio:1/1.08;display:grid;place-items:center;overflow:hidden}
+.pdp-visual .arch-in{position:absolute;width:62%;height:82%;bottom:8%;border:1px solid var(--line-gold);border-radius:200px 200px 0 0}
+.pdp-visual .plinth{position:absolute;bottom:8%;width:70%;height:30px;border-radius:50%;background:linear-gradient(180deg,#EADFC9,#D3BF9B)}
+.pdp-visual svg.candle-svg{position:relative;width:52%;margin-top:-4%;transition:transform .6s var(--ease);transform-origin:50% 92%}
+.pdp-info .crumbs{margin-bottom:18px}
+.pdp-info h1{font-size:clamp(2.3rem,4vw,3.3rem);color:var(--crimson-d);margin:8px 0 10px}
+.rating-row{display:flex;align-items:center;gap:10px;font-size:.82rem;color:var(--muted);margin-bottom:18px}
+.pdp-price{display:flex;align-items:baseline;gap:14px;margin:4px 0 6px}
+.pdp-price .price{font-size:2.2rem}
+.tax-note{font-size:.75rem;color:var(--muted)}
+.pdp-desc{color:#5A463B;font-weight:300;margin:20px 0 28px;font-size:1rem}
+.label-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.label{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:var(--ink)}
+.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:26px}
+.size-opt{border:1px solid var(--line-gold);border-radius:12px;padding:14px 10px;text-align:center;transition:all .3s;background:var(--ivory);position:relative}
+.size-opt:hover{border-color:var(--crimson)}
+.size-opt.active{border-color:var(--crimson);background:#FBF1EC;box-shadow:inset 0 0 0 1px var(--crimson)}
+.size-opt .jar-ico{height:34px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:8px}
+.size-opt .jar-ico i{display:block;background:var(--crimson);border-radius:3px 3px 5px 5px;opacity:.85}
+.size-opt b{display:block;font-family:var(--serif);font-size:1.15rem;color:var(--crimson-d);font-weight:600}
+.size-opt span{font-size:.72rem;color:var(--muted);display:block}
+.buy-row{display:grid;grid-template-columns:auto 1fr 1fr;gap:12px;margin-bottom:30px}
+.stepper{display:flex;align-items:center;border:1px solid var(--line-gold);border-radius:99px;overflow:hidden;background:var(--ivory)}
+.stepper button{width:42px;height:48px;display:grid;place-items:center;color:var(--crimson);font-size:1.1rem;transition:background .2s}
+.stepper button:hover{background:var(--sand)}
+.stepper output{min-width:32px;text-align:center;font-weight:500}
+.stepper.sm button{width:32px;height:34px}
+.stepper.sm output{min-width:24px;font-size:.88rem}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:18px 0;border-block:1px solid var(--line);margin-bottom:34px}
+.perk{display:flex;align-items:center;gap:10px;font-size:.76rem;color:var(--muted)}
+.perk svg{color:var(--gold);flex-shrink:0}
+
+/* Pyramid */
+.pyramid-wrap{background:var(--sand);border:1px solid var(--line);border-radius:18px;padding:28px 26px 30px;margin-bottom:26px}
+.pyramid-wrap h3{font-size:1.6rem;color:var(--crimson-d);text-align:center;margin:6px 0 20px}
+.pyramid{display:flex;flex-direction:column;align-items:center;gap:6px}
+.tier{position:relative;text-align:center;padding:18px 10px 14px;color:var(--ivory);transition:transform .35s var(--ease),filter .35s}
+.tier:hover{transform:scale(1.025);filter:brightness(1.08)}
+.tier .t-label{display:block;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;opacity:.8;margin-bottom:3px}
+.tier .t-notes{font-family:var(--serif);font-size:1.08rem;font-weight:500;line-height:1.25}
+.tier.top{width:58%;background:linear-gradient(135deg,#D8B464,var(--gold));color:var(--crimson-d);clip-path:polygon(30% 0,70% 0,100% 100%,0 100%);padding:22px 8% 14px}
+.tier.heart{width:74%;background:linear-gradient(135deg,#A8343A,var(--crimson));clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)}
+.tier.base{width:100%;background:linear-gradient(135deg,var(--crimson-d),#3E0A0D);clip-path:polygon(8% 0,92% 0,100% 100%,0 100%)}
+.tier small{display:block;font-size:.7rem;opacity:.7;font-family:var(--sans);margin-top:2px}
+
+.accordion details{border-bottom:1px solid var(--line);padding:16px 0}
+.accordion summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
+.accordion summary::-webkit-details-marker{display:none}
+.accordion summary::after{content:"+";font-size:1.3rem;color:var(--gold);transition:transform .3s}
+.accordion details[open] summary::after{transform:rotate(45deg)}
+.accordion p,.accordion ul{font-size:.9rem;color:var(--muted);font-weight:300;margin-top:10px;padding-left:2px}
+.accordion ul{padding-left:18px}
+
+/* ---------- Drawer ---------- */
+.overlay{position:fixed;inset:0;background:rgba(43,26,20,.45);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .4s;z-index:60}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:var(--ivory);z-index:70;transform:translateX(100%);transition:transform .5s var(--ease);display:flex;flex-direction:column;box-shadow:-20px 0 60px -30px rgba(43,26,20,.5)}
+.drawer.open{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:22px 26px;border-bottom:1px solid var(--line)}
+.drawer-head h2{font-size:1.7rem;color:var(--crimson-d)}
+.drawer-head h2 span{font-family:var(--sans);font-size:.8rem;color:var(--muted);margin-left:6px}
+.ship-bar{padding:16px 26px;background:var(--sand);border-bottom:1px solid var(--line);font-size:.82rem}
+.ship-bar b{color:var(--crimson)}
+.progress{height:6px;border-radius:99px;background:rgba(139,30,36,.1);margin-top:10px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--crimson));border-radius:99px;transition:width .6s var(--ease)}
+.ship-bar.done{background:#F3EAD3}
+.drawer-items{flex:1;overflow-y:auto;padding:6px 26px}
+.line-item{display:grid;grid-template-columns:76px 1fr auto;gap:14px;padding:18px 0;border-bottom:1px solid var(--line);align-items:center;animation:fadeUp .4s var(--ease) both}
+.li-thumb{width:76px;height:84px;border-radius:10px;background:var(--sand);display:grid;place-items:center}
+.li-thumb svg{width:58px}
+.li-name{font-family:var(--serif);font-size:1.15rem;color:var(--crimson-d);line-height:1.15}
+.li-meta{font-size:.74rem;color:var(--muted);margin:2px 0 8px}
+.li-right{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.li-price{font-weight:500}
+.remove{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.remove:hover{color:var(--crimson)}
+.drawer-foot{padding:20px 26px 24px;border-top:1px solid var(--line);background:var(--ivory)}
+.totals{font-size:.88rem;display:grid;gap:7px;margin-bottom:18px}
+.totals div{display:flex;justify-content:space-between}
+.totals .muted{color:var(--muted)}
+.totals .grand{border-top:1px solid var(--line);padding-top:12px;margin-top:4px;font-size:1rem;font-weight:500}
+.totals .grand span:last-child{font-family:var(--serif);font-size:1.5rem;font-weight:600;color:var(--crimson-d)}
+.free{color:#4E7A3A;font-weight:500}
+.empty{text-align:center;padding:60px 20px;color:var(--muted)}
+.empty svg{margin:0 auto 18px;opacity:.5}
+.empty h3{font-size:1.6rem;color:var(--crimson-d);margin-bottom:8px}
+
+/* ---------- Checkout ---------- */
+.steps{display:flex;justify-content:center;gap:10px;align-items:center;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:18px;flex-wrap:wrap}
+.steps .st{display:flex;align-items:center;gap:8px}
+.steps .st i{width:24px;height:24px;border-radius:50%;border:1px solid var(--line-gold);display:grid;place-items:center;font-style:normal;font-size:.7rem}
+.steps .st.on{color:var(--crimson)}
+.steps .st.on i{background:var(--crimson);color:var(--ivory);border-color:var(--crimson)}
+.steps .sep{width:36px;height:1px;background:var(--line-gold)}
+.checkout{display:grid;grid-template-columns:1.35fr 1fr;gap:40px;padding:44px 0 96px;align-items:start}
+.panel{background:var(--ivory);border:1px solid var(--line);border-radius:18px;padding:30px;margin-bottom:24px}
+.panel-title{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.panel-title .num{width:30px;height:30px;border-radius:50%;background:var(--crimson);color:var(--ivory);display:grid;place-items:center;font-size:.8rem}
+.panel-title h2{font-size:1.75rem;color:var(--crimson-d)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--muted)}
+.field input,.field select,.field textarea{width:100%;padding:13px 15px;border:1px solid rgba(122,100,85,.3);border-radius:10px;background:#FFFDF9;font-size:.94rem;transition:border-color .25s,box-shadow .25s}
+.field select{appearance:none;background:#FFFDF9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238B1E24' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 14px center}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(197,155,67,.18)}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:#B3261E;background:#FFF6F5}
+.field .err{font-size:.72rem;color:#B3261E;min-height:0;display:none}
+.field.invalid .err{display:block}
+.input-prefix{position:relative}
+.input-prefix span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.92rem}
+.input-prefix input{padding-left:48px}
+
+.pay-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}
+.pay-tab{border:1px solid var(--line-gold);border-radius:12px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.78rem;color:var(--muted);transition:all .3s;background:var(--ivory)}
+.pay-tab svg{color:var(--gold)}
+.pay-tab:hover{border-color:var(--crimson)}
+.pay-tab.active{border-color:var(--crimson);background:#FBF1EC;color:var(--crimson-d);box-shadow:inset 0 0 0 1px var(--crimson);font-weight:500}
+.pay-tab.active svg{color:var(--crimson)}
+.pay-panel{display:none;animation:fadeUp .45s var(--ease)}
+.pay-panel.active{display:block}
+.card-preview{position:relative;height:190px;max-width:340px;border-radius:16px;padding:22px 24px;margin-bottom:22px;color:var(--ivory);background:radial-gradient(120% 140% at 100% 0%,#B4373E,var(--crimson) 40%,var(--crimson-d) 80%);box-shadow:0 22px 40px -20px rgba(99,18,22,.8);overflow:hidden}
+.card-preview::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;border:1px solid rgba(227,201,142,.25);right:-90px;top:-110px}
+.card-preview .chip{width:42px;height:32px;border-radius:6px;background:linear-gradient(135deg,#F0D899,var(--gold));margin:16px 0 18px}
+.card-preview .cp-num{font-size:1.2rem;letter-spacing:.14em;font-family:"Courier New",monospace}
+.card-preview .cp-row{display:flex;justify-content:space-between;margin-top:14px;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;opacity:.9}
+.card-preview .cp-row b{display:block;font-size:.85rem;letter-spacing:.08em;font-weight:500;margin-top:2px}
+.card-preview .brand{position:absolute;top:20px;right:22px;font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--gold-l)}
+.card-preview .cp-top{font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-l)}
+.hint{font-size:.74rem;color:var(--muted);margin-top:12px;display:flex;gap:6px;align-items:center}
+.upi-apps{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.upi-app{padding:9px 16px;border-radius:99px;border:1px solid var(--line-gold);font-size:.8rem;transition:all .25s;background:var(--ivory)}
+.upi-app:hover,.upi-app.active{border-color:var(--crimson);color:var(--crimson);background:#FBF1EC}
+.upi-row{display:flex;gap:10px;align-items:flex-start}
+.upi-row .field{flex:1}
+.verify-btn{padding:13px 20px;border-radius:10px;border:1px solid var(--crimson);color:var(--crimson);font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;margin-top:22px;transition:all .25s}
+.verify-btn:hover{background:var(--crimson);color:var(--ivory)}
+.verified{display:none;margin-top:12px;padding:12px 14px;border-radius:10px;background:#EEF3E6;color:#3F6430;font-size:.84rem;align-items:center;gap:8px}
+.verified.show{display:flex}
+.cod-box{padding:20px;border-radius:12px;background:var(--sand);border:1px dashed var(--line-gold);font-size:.9rem;color:#5A463B}
+.cod-box b{color:var(--crimson-d)}
+.summary{position:sticky;top:100px}
+.summary .line-item{grid-template-columns:62px 1fr auto;padding:14px 0}
+.summary .li-thumb{width:62px;height:68px;position:relative}
+.summary .li-thumb svg{width:46px}
+.summary .li-thumb .q{position:absolute;top:-6px;right:-6px;width:21px;height:21px;border-radius:50%;background:var(--crimson);color:var(--ivory);font-size:.68rem;display:grid;place-items:center}
+.coupon{display:flex;gap:8px;margin:18px 0}
+.coupon input{flex:1;padding:11px 14px;border:1px solid rgba(122,100,85,.3);border-radius:10px;background:#FFFDF9;text-transform:uppercase;letter-spacing:.1em;font-size:.84rem}
+.coupon button{padding:0 18px;border-radius:10px;background:var(--ink);color:var(--ivory);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
+.secure{display:flex;align-items:center;justify-content:center;gap:8px;font-size:.72rem;color:var(--muted);margin-top:14px;letter-spacing:.06em}
+
+/* ---------- Confirmation ---------- */
+.confirm{max-width:760px;margin:0 auto;padding:70px 0 100px;text-align:center}
+.seal{width:110px;height:110px;margin:0 auto 26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#B4373E,var(--crimson-d));display:grid;place-items:center;box-shadow:0 0 0 8px rgba(197,155,67,.18),0 0 0 9px var(--line-gold),var(--shadow);animation:pop .7s var(--ease) both}
+.seal svg path{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .6s .45s var(--ease) forwards}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.confirm h1{font-size:clamp(2.4rem,5vw,3.4rem);color:var(--crimson-d);margin:10px 0 12px}
+.confirm .lead{color:var(--muted);font-weight:300;max-width:520px;margin:0 auto 34px}
+.order-card{text-align:left;background:var(--ivory);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:30px}
+.order-meta{display:grid;grid-template-columns:repeat(4,1fr);background:var(--sand);border-bottom:1px solid var(--line)}
+.order-meta div{padding:18px 20px;border-right:1px solid var(--line)}
+.order-meta div:last-child{border-right:none}
+.order-meta span{display:block;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.order-meta b{font-family:var(--serif);font-size:1.15rem;color:var(--crimson-d);font-weight:600}
+.order-body{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;padding:24px 26px}
+.order-body h4{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;font-weight:500}
+.order-body address{font-style:normal;font-size:.9rem;color:#5A463B;line-height:1.7}
+.timeline{display:flex;justify-content:space-between;position:relative;margin:6px 0 34px;padding:0 10px}
+.timeline::before{content:"";position:absolute;top:13px;left:40px;right:40px;height:2px;background:var(--line)}
+.timeline::after{content:"";position:absolute;top:13px;left:40px;width:calc((100% - 80px)/3);height:2px;background:var(--crimson)}
+.tl{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);width:80px}
+.tl i{width:28px;height:28px;border-radius:50%;background:var(--ivory);border:2px solid var(--line-gold)}
+.tl.done i{background:var(--crimson);border-color:var(--crimson);box-shadow:0 0 0 4px rgba(139,30,36,.15)}
+.tl.done{color:var(--crimson)}
+
+/* ---------- Testimonial / Craft ---------- */
+.craft{background:var(--crimson-d);color:var(--ivory);position:relative;overflow:hidden}
+.craft-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.craft h2{font-size:clamp(2.2rem,4vw,3.2rem);font-weight:400;margin:12px 0 18px}
+.craft h2 em{color:var(--gold-l)}
+.craft p{color:rgba(253,249,242,.75);font-weight:300;margin-bottom:26px}
+.quote{border:1px solid var(--line-gold);border-radius:20px;padding:40px;position:relative}
+.quote blockquote{font-family:var(--serif);font-size:1.65rem;font-style:italic;line-height:1.35;color:var(--ivory)}
+.quote::before{content:"“";position:absolute;top:-34px;left:28px;font-family:var(--serif);font-size:7rem;color:var(--gold);line-height:1}
+.quote cite{display:block;margin-top:20px;font-style:normal;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-l)}
+
+/* ---------- Footer ---------- */
+footer{background:#2A0809;color:rgba(253,249,242,.7);padding:70px 0 30px;font-size:.88rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.4fr;gap:40px;margin-bottom:50px}
+footer .logo{text-align:left}
+footer .logo b{color:var(--gold-l);padding-left:0}
+footer h4{font-family:var(--sans);font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;font-weight:500}
+footer ul{list-style:none;display:grid;gap:9px}
+footer a:hover{color:var(--gold-l)}
+.news{display:flex;border-bottom:1px solid rgba(197,155,67,.5);margin-top:14px}
+.news input{flex:1;background:transparent;border:none;padding:12px 0;color:var(--ivory)}
+.news input::placeholder{color:rgba(253,249,242,.45)}
+.news input:focus{outline:none}
+.news button{color:var(--gold-l);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase}
+.foot-bottom{border-top:1px solid rgba(197,155,67,.2);padding-top:24px;display:flex;justify-content:space-between;font-size:.74rem;flex-wrap:wrap;gap:10px}
+
+/* ---------- Toast ---------- */
+.toasts{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:90;display:grid;gap:10px;width:min(420px,92vw)}
+.toast{background:var(--ink);color:var(--ivory);padding:14px 18px;border-radius:12px;display:flex;align-items:center;gap:12px;font-size:.86rem;box-shadow:0 18px 40px -18px rgba(0,0,0,.6);border-left:3px solid var(--gold);animation:toastIn .45s var(--ease) both}
+.toast.out{animation:toastOut .35s ease forwards}
+.toast button{margin-left:auto;color:var(--gold-l);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px}
+@keyframes toastIn{from{opacity:0;transform:translateY(20px)}}
+@keyframes toastOut{to{opacity:0;transform:translateY(12px)}}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1024px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .pdp{gap:40px}
+  .checkout{grid-template-columns:1fr}
+  .summary{position:static}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .nav{grid-template-columns:auto 1fr auto}
+  .nav-links{display:none}
+  .menu-btn{display:grid}
+  .logo{text-align:left;padding-left:6px}
+  .logo b{font-size:1.6rem;padding-left:0}
+  .mobile-nav{display:block;max-height:0;overflow:hidden;transition:max-height .4s var(--ease);border-top:1px solid transparent}
+  .mobile-nav.open{max-height:300px;border-top-color:var(--line)}
+  .mobile-nav a{display:block;padding:14px 4vw;font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid var(--line)}
+  .hero-grid{grid-template-columns:1fr;text-align:center;padding:50px 0 30px;min-height:0}
+  .hero p.lead{margin-inline:auto}
+  .hero .ctas,.hero-stats{justify-content:center}
+  .showcase{height:420px}
+  .sc-main{width:210px}.sc-left{width:130px}.sc-right{width:120px}
+  .hl-grid{grid-template-columns:1fr 1fr}
+  .hl:nth-child(2){border-right:none}
+  .hl:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .cat-grid{grid-template-columns:1fr}
+  .grid,.grid.cols-3{grid-template-columns:repeat(2,1fr);gap:16px}
+  .pdp{grid-template-columns:1fr}
+  .pdp-visual{position:relative;top:0;aspect-ratio:1/.9}
+  .craft-grid{grid-template-columns:1fr}
+  .order-meta{grid-template-columns:1fr 1fr}
+  .order-meta div:nth-child(2){border-right:none}
+  .order-meta div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .order-body{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  section.block{padding:64px 0}
+  .announce{font-size:.62rem;letter-spacing:.12em}
+  .hero-stats{gap:24px}
+  .hero-stats b{font-size:1.6rem}
+  .float-tag{display:none}
+  .card-body{padding:14px}
+  .card h3{font-size:1.15rem}
+  .card-notes{display:none}
+  .price{font-size:1.1rem}
+  .quick-add{width:36px;height:36px}
+  .burn-badge{font-size:.6rem;padding:5px 8px;top:10px;left:10px}
+  .best-tag{display:none}
+  .buy-row{grid-template-columns:1fr 1fr}
+  .buy-row .stepper{grid-column:1/-1;justify-self:start}
+  .perks{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .panel{padding:22px 18px}
+  .pay-tab{font-size:.7rem;padding:12px 4px}
+  .tier .t-notes{font-size:.92rem}
+  .tier.top{width:70%}
+  .tier.heart{width:84%}
+  .quote{padding:30px 24px}
+  .quote blockquote{font-size:1.3rem}
+  .foot-grid{grid-template-columns:1fr}
+  .timeline::before,.timeline::after{left:30px;right:30px}
+  .tl{width:64px;font-size:.6rem}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- Shared SVG definitions for candle rendering -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="glowG" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FFD48A" stop-opacity=".75"/>
+      <stop offset=".45" stop-color="#FFB24D" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#FFB24D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shadeG" x1="0" x2="1">
+      <stop offset="0" stop-color="#000" stop-opacity=".38"/>
+      <stop offset=".18" stop-color="#000" stop-opacity=".05"/>
+      <stop offset=".32" stop-color="#fff" stop-opacity=".22"/>
+      <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".85" stop-color="#000" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".42"/>
+    </linearGradient>
+    <linearGradient id="flameG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE7A8"/>
+      <stop offset=".55" stop-color="#FFB547"/>
+      <stop offset="1" stop-color="#E0662A"/>
+    </linearGradient>
+    <linearGradient id="goldG" x1="0" x2="1">
+      <stop offset="0" stop-color="#A57E2E"/><stop offset=".5" stop-color="#E9CF8C"/><stop offset="1" stop-color="#A57E2E"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div class="announce">Complimentary shipping above ₹1,999 &nbsp;·&nbsp; Hand-poured in Jaipur &nbsp;·&nbsp; 100% natural wax</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#/" data-nav="">Home</a>
+      <a href="#/shop" data-nav="shop">Shop</a>
+      <a href="#/shop/woody" data-nav="woody">Collections</a>
+    </nav>
+    <button class="icon-btn menu-btn" data-action="menu" aria-label="Open menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h18M3 12h18M3 17h12"/></svg>
+    </button>
+    <a href="#/" class="logo" aria-label="Saanjh home"><b>SAANJH</b><small>Maison de Bougies</small></a>
+    <div class="nav-actions">
+      <a href="#/shop" class="icon-btn" aria-label="Browse shop">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      </a>
+      <button class="icon-btn" data-action="open-cart" aria-label="Open cart">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="#/">Home</a><a href="#/shop">Shop All</a><a href="#/shop/woody">Woody</a><a href="#/shop/floral">Floral</a><a href="#/shop/spiced">Spiced</a>
+  </nav>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo"><b>SAANJH</b><small>Maison de Bougies</small></div>
+        <p style="margin-top:18px;max-width:280px;font-weight:300">Saanjh — the hour of dusk. Candles hand-poured in small batches, made to slow the evening down.</p>
+      </div>
+      <div><h4>Shop</h4><ul><li><a href="#/shop">All Candles</a></li><li><a href="#/shop/woody">Woody</a></li><li><a href="#/shop/floral">Floral</a></li><li><a href="#/shop/spiced">Spiced</a></li></ul></div>
+      <div><h4>Care</h4><ul><li><a href="#/shop">Candle Care</a></li><li><a href="#/shop">Shipping &amp; Returns</a></li><li><a href="#/shop">Corporate Gifting</a></li><li><a href="#/shop">Contact</a></li></ul></div>
+      <div>
+        <h4>The Dusk Letter</h4>
+        <p style="font-weight:300">New pours, seasonal blends and private sales.</p>
+        <form class="news" data-form="news"><input type="email" placeholder="Your email address" required aria-label="Email"><button type="submit">Join</button></form>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Saanjh Maison de Bougies. All rights reserved.</span><span>GSTIN shown on invoice · Prices in INR</span></div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay" data-action="close-cart"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping bag" aria-hidden="true">
+  <div class="drawer-head">
+    <h2>Your Bag<span id="drawerCount"></span></h2>
+    <button class="icon-btn" data-action="close-cart" aria-label="Close cart">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div id="drawerBody" style="display:flex;flex-direction:column;flex:1;min-height:0"></div>
+</aside>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   CONFIG & DATA
+   ========================================================= */
+const GST_RATE = 0.18;       // GST applied on subtotal — set to the rate that applies to your HSN code
+const FREE_SHIP = 1999;      // free shipping threshold (₹)
+const SHIP_FEE = 99;
+const COD_FEE = 49;
+const COUPONS = { DUSK10: 0.10, SAANJH15: 0.15 };
+
+const SIZES = [
+  { key:'petite',  label:'Petite',  weight:'180 g', mult:0.62, burn:0.58, scale:.78, bar:[18,22] },
+  { key:'classic', label:'Classic', weight:'320 g', mult:1,    burn:1,    scale:.9,  bar:[22,28] },
+  { key:'grand',   label:'Grand',   weight:'550 g', mult:1.55, burn:1.6,  scale:1,   bar:[26,34] },
+];
+
+const PRODUCTS = [
+  { id:'mysore-sandalwood', name:'Mysore Sandalwood & Oud', short:'Sandal · Oud', cat:'Woody', price:2450, burn:60, jar:'#8B1E24', wax:'#EFE2C8', rating:4.9, reviews:412, best:true,
+    desc:'Our signature pour. Creamy Mysore sandalwood folded into smoky Assam oud and resinous amber — a slow, meditative scent that fills a room the way temple incense fills a courtyard.',
+    notes:{ top:['Pink Pepper','Bergamot'], heart:['Damask Rose','Saffron'], base:['Mysore Sandalwood','Oud','Amber'] } },
+  { id:'cedar-ember', name:'Cedar Ember', short:'Cedar · Smoke', cat:'Woody', price:2150, burn:55, jar:'#3B2A24', wax:'#E8DCC6', rating:4.7, reviews:198,
+    desc:'Himalayan cedar logs crackling on a cold night. Dry, smoky and grounding, softened by a whisper of vanilla bean.',
+    notes:{ top:['Juniper','Black Pepper'], heart:['Himalayan Cedar','Cypress'], base:['Birch Tar','Vanilla','Vetiver'] } },
+  { id:'monsoon-vetiver', name:'Monsoon Vetiver', short:'Khus · Earth', cat:'Woody', price:2250, burn:58, jar:'#4C3B2A', wax:'#EDE4D0', rating:4.8, reviews:236, best:true,
+    desc:'The first rain on parched earth. Cooling khus roots, petrichor and green cardamom capture the exhale of a summer afternoon.',
+    notes:{ top:['Petrichor','Green Cardamom'], heart:['Khus','Lotus Leaf'], base:['Vetiver','Patchouli','Musk'] } },
+  { id:'rajnigandha-nights', name:'Rajnigandha Nights', short:'Tuberose · Musk', cat:'Floral', price:2350, burn:60, jar:'#EFE4D0', wax:'#FBF4E6', rating:4.9, reviews:351, best:true,
+    desc:'Night-blooming tuberose strung into wedding garlands, heady and luminous, resting on a skin-soft bed of white musk.',
+    notes:{ top:['Mandarin','Green Leaves'], heart:['Tuberose','Ylang Ylang'], base:['White Musk','Sandalwood','Benzoin'] } },
+  { id:'gulab-attar', name:'Gulab Attar', short:'Rose · Honey', cat:'Floral', price:2550, burn:62, jar:'#C98F86', wax:'#F6E5DC', rating:4.8, reviews:174,
+    desc:'Distilled from Kannauj rose attar — jammy, honeyed and deeply romantic, with a dry woody finish that keeps it from turning sweet.',
+    notes:{ top:['Lychee','Pink Pepper'], heart:['Kannauj Rose','Geranium'], base:['Honey','Agarwood','Cashmeran'] } },
+  { id:'mogra-moonlight', name:'Mogra Moonlight', short:'Jasmine · Neroli', cat:'Floral', price:1950, burn:50, jar:'#D9C9A8', wax:'#FDF7EA', rating:4.6, reviews:129,
+    desc:'Fresh mogra tucked behind the ear on a balmy evening. Bright neroli and jasmine sambac over a clean cotton-musk base.',
+    notes:{ top:['Neroli','Lime Zest'], heart:['Mogra Jasmine','Orange Blossom'], base:['Cotton Musk','Tonka'] } },
+  { id:'kesar-chai', name:'Kesar Chai', short:'Saffron · Ginger', cat:'Spiced', price:2050, burn:55, jar:'#A86B2D', wax:'#F1DFC0', rating:4.9, reviews:389, best:true,
+    desc:'Masala chai simmering on a winter stove — ginger, black tea and crushed cardamom, finished with threads of Kashmiri saffron and warm milk.',
+    notes:{ top:['Ginger','Black Tea'], heart:['Cardamom','Kashmiri Saffron'], base:['Milk Accord','Tonka','Cinnamon Bark'] } },
+  { id:'clove-amber', name:'Clove & Smoked Amber', short:'Clove · Amber', cat:'Spiced', price:2350, burn:60, jar:'#631216', wax:'#EADCC2', rating:4.7, reviews:156,
+    desc:'Dark and enveloping. Studded clove and nutmeg over smouldering amber resin — the scent of an old spice-merchant\'s trunk.',
+    notes:{ top:['Clove Bud','Blood Orange'], heart:['Nutmeg','Labdanum'], base:['Smoked Amber','Tobacco Leaf','Vanilla'] } },
+  { id:'cardamom-fig', name:'Cardamom & Fig', short:'Fig · Elaichi', cat:'Spiced', price:1850, burn:48, jar:'#7D5A3C', wax:'#F3E7D2', rating:4.6, reviews:97,
+    desc:'Ripe figs warmed in the sun, sprinkled with crushed green elaichi. Gourmand, green and quietly addictive.',
+    notes:{ top:['Green Fig','Cardamom'], heart:['Fig Leaf','Coconut Milk'], base:['Cedarwood','Brown Sugar'] } },
+];
+
+const CATS = {
+  Woody:  { blurb:'Sandalwood, cedar & khus — grounding and meditative.', bg:'linear-gradient(160deg,#5A2A1E,#2E120C)' },
+  Floral: { blurb:'Tuberose, rose & mogra — luminous and romantic.',     bg:'linear-gradient(160deg,#A8343A,#631216)' },
+  Spiced: { blurb:'Saffron, clove & cardamom — warm and enveloping.',    bg:'linear-gradient(160deg,#9A6A2A,#5A2E12)' },
+};
+
+const STATES = ['Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh','Delhi','Goa','Gujarat','Haryana','Himachal Pradesh','Jammu & Kashmir','Jharkhand','Karnataka','Kerala','Ladakh','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Puducherry','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal','Chandigarh','Andaman & Nicobar','Dadra & Nagar Haveli and Daman & Diu','Lakshadweep'];
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
+const byId = id => PRODUCTS.find(p => p.id === id);
+const sizeOf = k => SIZES.find(s => s.key === k) || SIZES[1];
+const priceOf = (p, k) => Math.round(p.price * sizeOf(k).mult / 50) * 50;
+const burnOf = (p, k) => Math.round(p.burn * sizeOf(k).burn / 5) * 5;
+const stars = r => '★'.repeat(Math.round(r)) + '☆'.repeat(5 - Math.round(r));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+
+const ICON = {
+  flame:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 3.5 5 5.5 5 11a5 5 0 0 1-10 0c0-2.5 1.2-4 2.3-5.2.2 1.7 1 2.7 2.2 3.2C11 8.5 11.3 5 12 2z"/></svg>',
+  plus:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M5 12h14"/></svg>',
+  arrow:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  check:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg>',
+  lock:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+  truck:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg>',
+  leaf:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15z"/><path d="M5 19l8-8"/></svg>',
+  hand:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M7 11V6a1.5 1.5 0 0 1 3 0v4M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V12M16 9.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-2.7L3.5 15a1.5 1.5 0 0 1 2.4-1.8L7 14.5V11"/></svg>',
+  wick:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3c.8 2 3 3 3 6a3 3 0 0 1-6 0c0-1.5.8-2.3 1.5-3"/><path d="M12 12v3M6 15h12v6H6z"/></svg>',
+  gift:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M3 13h18M12 9v12M12 9C10 5 6 5 6.5 7.5S12 9 12 9zM12 9c2-4 6-4 5.5-1.5S12 9 12 9z"/></svg>',
+  return:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 9h11a5 5 0 0 1 0 10H8"/><path d="M8 5L4 9l4 4"/></svg>',
+  card:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 9.5h19M6 15h4"/></svg>',
+  upi:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 6l3.5 6-3.5 6M13 6l3 6-3 6"/></svg>',
+  cash:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="6" width="19" height="12" rx="1.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9v.01M18 15v.01"/></svg>',
+  bag:'<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#8B1E24" stroke-width="1"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
+};
+
+/* Hand-drawn luxury candle jar (SVG) */
+function candle(p, { lit = true, cls = '' } = {}) {
+  const darkJar = !['#EFE4D0','#D9C9A8','#C98F86'].includes(p.jar);
+  return `<svg viewBox="0 0 200 250" class="candle-svg ${cls}" aria-hidden="true">
+    ${lit ? `<ellipse class="glow" cx="100" cy="52" rx="78" ry="62" fill="url(#glowG)"/>` : ''}
+    <ellipse cx="100" cy="236" rx="66" ry="7" fill="#2B1A14" opacity=".16"/>
+    <rect x="44" y="76" width="112" height="158" rx="16" fill="${p.jar}"/>
+    <rect x="44" y="76" width="112" height="158" rx="16" fill="url(#shadeG)"/>
+    <ellipse cx="100" cy="92" rx="50" ry="9" fill="${p.wax}"/>
+    <ellipse cx="100" cy="90" rx="50" ry="7" fill="#fff" opacity=".25"/>
+    <rect x="44" y="76" width="112" height="10" rx="5" fill="url(#goldG)" opacity=".95"/>
+    ${lit ? `<g class="flame">
+      <path d="M100 26 C 90 44, 91 60, 100 67 C 109 60, 110 44, 100 26 Z" fill="url(#flameG)"/>
+      <path d="M100 42 C 95 52, 96 60, 100 64 C 104 60, 105 52, 100 42 Z" fill="#FFF6D8"/>
+    </g>` : ''}
+    <path d="M100 66 Q 99 74 100 86" stroke="#2B1A14" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <rect x="60" y="130" width="80" height="66" rx="4" fill="#FDF9F2" stroke="#C59B43" stroke-width="1.2"/>
+    <rect x="64" y="134" width="72" height="58" rx="2" fill="none" stroke="#C59B43" stroke-width=".5"/>
+    <text x="100" y="155" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="14" font-weight="600" letter-spacing="3" fill="#8B1E24">SAANJH</text>
+    <line x1="84" y1="162" x2="116" y2="162" stroke="#C59B43" stroke-width=".8"/>
+    <text x="100" y="177" text-anchor="middle" font-family="Jost, Arial, sans-serif" font-size="7.2" letter-spacing="1.2" fill="#7A6455">${esc(p.short.toUpperCase())}</text>
+    <text x="100" y="187" text-anchor="middle" font-family="Jost, Arial, sans-serif" font-size="5.5" letter-spacing="1.5" fill="#C59B43">${p.cat.toUpperCase()}</text>
+    <rect x="54" y="96" width="7" height="128" rx="3.5" fill="#fff" opacity="${darkJar ? .14 : .35}"/>
+  </svg>`;
+}
+
+/* =========================================================
+   STATE
+   ========================================================= */
+let cart = store.get('saanjh_cart', []);          // [{id,size,qty}]
+let lastOrder = store.get('saanjh_order', null);
+let coupon = null;
+let payMethod = 'card';
+let upiVerified = false;
+const form = store.get('saanjh_addr', {});
+let shopSort = 'featured';
+let pdp = { size:'classic', qty:1 };
+
+const keyOf = (id, size) => id + '|' + size;
+const saveCart = () => store.set('saanjh_cart', cart);
+
+function addToCart(id, size = 'classic', qty = 1) {
+  const k = keyOf(id, size);
+  const line = cart.find(l => keyOf(l.id, l.size) === k);
+  if (line) line.qty = Math.min(10, line.qty + qty);
+  else cart.push({ id, size, qty });
+  saveCart(); renderCart(true);
+}
+function setQty(k, q) {
+  const line = cart.find(l => keyOf(l.id, l.size) === k);
+  if (!line) return;
+  if (q <= 0) cart = cart.filter(l => l !== line);
+  else line.qty = Math.min(10, q);
+  saveCart(); renderCart();
+  if (route().name === 'checkout') renderSummary();
+}
+function totals() {
+  const sub = cart.reduce((s, l) => s + priceOf(byId(l.id), l.size) * l.qty, 0);
+  const count = cart.reduce((s, l) => s + l.qty, 0);
+  const discount = coupon ? Math.round(sub * COUPONS[coupon]) : 0;
+  const taxable = sub - discount;
+  const gst = Math.round(taxable * GST_RATE);
+  const ship = sub === 0 || sub >= FREE_SHIP ? 0 : SHIP_FEE;
+  const cod = payMethod === 'cod' && sub > 0 ? COD_FEE : 0;
+  return { sub, count, discount, gst, ship, cod, total: taxable + gst + ship + cod };
+}
+
+/* =========================================================
+   TOASTS
+   ========================================================= */
+function toast(msg, actionLabel, action) {
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.innerHTML = `<span style="color:var(--gold-l)">${ICON.check}</span><span>${msg}</span>${actionLabel ? `<button>${actionLabel}</button>` : ''}`;
+  if (actionLabel) t.querySelector('button').onclick = () => { action(); dismiss(); };
+  $('#toasts').appendChild(t);
+  const dismiss = () => { t.classList.add('out'); setTimeout(() => t.remove(), 350); };
+  setTimeout(dismiss, 3200);
+}
+
+/* =========================================================
+   VIEWS
+   ========================================================= */
+function productCard(p, i = 0) {
+  return `<article class="card fade-in" style="animation-delay:${i * 60}ms">
+    <a href="#/product/${p.id}" class="card-media" aria-label="${esc(p.name)}">
+      ${candle(p)}
+      <span class="burn-badge">${ICON.flame}${burnOf(p,'classic')} hr burn</span>
+      ${p.best ? '<span class="best-tag">Bestseller</span>' : ''}
+    </a>
+    <div class="card-body">
+      <span class="card-cat">${p.cat}</span>
+      <h3><a href="#/product/${p.id}">${esc(p.name)}</a></h3>
+      <p class="card-notes">${p.notes.top[0]} · ${p.notes.heart[0]} · ${p.notes.base[0]}</p>
+      <div class="card-foot">
+        <span class="price"><small>from</small>${inr(priceOf(p,'petite'))}</span>
+        <button class="quick-add" data-quick="${p.id}" aria-label="Add ${esc(p.name)} (Classic) to bag">${ICON.plus}</button>
+      </div>
+    </div>
+  </article>`;
+}
+
+function Home() {
+  const [a, b, c] = [byId('mysore-sandalwood'), byId('rajnigandha-nights'), byId('kesar-chai')];
+  const best = PRODUCTS.filter(p => p.best);
+  return `
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="fade-in">
+        <span class="eyebrow">The Dusk Collection · 2026</span>
+        <h1>Light that <em>lingers</em><br>long after dusk.</h1>
+        <p class="lead">Small-batch candles poured by hand in Jaipur — rare Indian botanicals, natural soy &amp; coconut wax and cotton wicks, for evenings worth slowing down for.</p>
+        <div class="ctas">
+          <a href="#/shop" class="btn btn-gold">Shop the Collection ${ICON.arrow}</a>
+          <a href="#/product/mysore-sandalwood" class="btn btn-ghost-light">Our Signature</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>95h</b><span>Max burn time</span></div>
+          <div><b>12</b><span>Rare botanicals</span></div>
+          <div><b>4.8★</b><span>2,100+ reviews</span></div>
+        </div>
+      </div>
+      <div class="showcase fade-in" style="animation-delay:.15s">
+        <div class="arch"></div>
+        <div class="pedestal"></div>
+        <div class="sc-candle sc-left">${candle(b)}</div>
+        <div class="sc-candle sc-right">${candle(c)}</div>
+        <a href="#/product/${a.id}" class="sc-candle sc-main" aria-label="${a.name}">${candle(a)}</a>
+        <div class="float-tag t1"><span class="eyebrow" style="font-size:.6rem">Signature</span><b>Sandalwood &amp; Oud</b>${inr(priceOf(a,'classic'))} · 320 g</div>
+        <div class="float-tag t2"><span class="eyebrow" style="font-size:.6rem">Up to</span><b>95 hours</b>of slow, even burn</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="highlights">
+    <div class="wrap hl-grid">
+      <div class="hl"><div class="hl-icon">${ICON.hand}</div><h3>Hand-Poured</h3><p>Every jar poured and finished by artisans in batches of 48.</p></div>
+      <div class="hl"><div class="hl-icon">${ICON.leaf}</div><h3>Natural Wax</h3><p>Soy &amp; coconut blend — clean, slow and soot-free.</p></div>
+      <div class="hl"><div class="hl-icon">${ICON.wick}</div><h3>Cotton Wicks</h3><p>Lead-free, phthalate-free, paraben-free. Always.</p></div>
+      <div class="hl"><div class="hl-icon">${ICON.gift}</div><h3>Gift-Ready</h3><p>Arrives in a crimson keepsake box with a handwritten note.</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">Most Loved</span><h2>Featured Bestsellers</h2><p>The pours our patrons return to, season after season.</p></div>
+      <div class="grid">${best.map(productCard).join('')}</div>
+      <div style="text-align:center;margin-top:46px"><a href="#/shop" class="btn btn-outline">View All Candles ${ICON.arrow}</a></div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">Scent Families</span><h2>Find Your Evening</h2></div>
+      <div class="cat-grid">
+        ${Object.entries(CATS).map(([k, v]) => {
+          const p = PRODUCTS.find(x => x.cat === k && x.best) || PRODUCTS.find(x => x.cat === k);
+          return `<a href="#/shop/${k.toLowerCase()}" class="cat-tile">
+            <div class="bg" style="background:${v.bg}"></div>
+            <div class="cat-candle">${candle(p)}</div>
+            <span class="eyebrow" style="color:var(--gold-l)">${PRODUCTS.filter(x=>x.cat===k).length} candles</span>
+            <h3>${k}</h3><p>${v.blurb}</p><span class="go">Explore ${ICON.arrow}</span>
+          </a>`;
+        }).join('')}
+      </div>
+    </div>
+  </section>
+
+  <section class="block craft">
+    <div class="wrap craft-grid">
+      <div>
+        <span class="eyebrow">Our Craft</span>
+        <h2>Poured slowly, <em>so they burn slowly.</em></h2>
+        <p>Each candle cures for fourteen days before it leaves our atelier, allowing fragrance oils to bind fully with the wax. The result is an even melt pool, a steady flame and a scent throw that reaches every corner of the room.</p>
+        <a href="#/shop" class="btn btn-gold">Discover the Collection ${ICON.arrow}</a>
+      </div>
+      <div class="quote">
+        <blockquote>The Kesar Chai candle is the closest thing to my grandmother’s kitchen I’ve found. I light it every Sunday evening.</blockquote>
+        <cite>— Ananya R., Bengaluru · Verified buyer</cite>
+      </div>
+    </div>
+  </section>`;
+}
+
+function Shop(catSlug) {
+  const cat = catSlug ? catSlug[0].toUpperCase() + catSlug.slice(1) : 'All';
+  const pills = ['All', ...Object.keys(CATS)];
+  return `
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="#/">Home</a> / Shop${cat !== 'All' ? ' / ' + cat : ''}</div>
+      <h1>${cat === 'All' ? 'The Collection' : cat + ' Candles'}</h1>
+      <p>${cat === 'All' ? 'Nine hand-poured candles across three scent families.' : CATS[cat]?.blurb || ''}</p>
+    </div>
+  </section>
+  <div class="wrap" style="padding-bottom:90px">
+    <div class="toolbar">
+      <div class="pills" role="tablist">
+        ${pills.map(c => `<a href="#/shop${c === 'All' ? '' : '/' + c.toLowerCase()}" class="pill ${c === cat ? 'active' : ''}" role="tab" aria-selected="${c === cat}">
+          ${c}<span class="count">${c === 'All' ? PRODUCTS.length : PRODUCTS.filter(p => p.cat === c).length}</span></a>`).join('')}
+      </div>
+      <div style="display:flex;align-items:center;gap:14px">
+        <span class="result-count" id="resultCount"></span>
+        <select class="select" id="sortSel" aria-label="Sort products">
+          <option value="featured">Featured</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+          <option value="burn">Longest Burn</option>
+          <option value="rating">Top Rated</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid cols-3" id="shopGrid" data-cat="${cat}"></div>
+  </div>`;
+}
+function renderShopGrid() {
+  const grid = $('#shopGrid'); if (!grid) return;
+  const cat = grid.dataset.cat;
+  let list = PRODUCTS.filter(p => cat === 'All' || p.cat === cat);
+  const sorters = {
+    featured: (a, b) => (b.best - a.best) || (b.reviews - a.reviews),
+    low: (a, b) => a.price - b.price, high: (a, b) => b.price - a.price,
+    burn: (a, b) => b.burn - a.burn, rating: (a, b) => b.rating - a.rating,
+  };
+  list = [...list].sort(sorters[shopSort]);
+  grid.innerHTML = list.map(productCard).join('');
+  $('#resultCount').textContent = `${list.length} candle${list.length !== 1 ? 's' : ''}`;
+}
+
+function Product(id) {
+  const p = byId(id);
+  if (!p) return `<div class="wrap empty"><h3>Candle not found</h3><a href="#/shop" class="btn btn-primary" style="margin-top:20px">Back to shop</a></div>`;
+  pdp = { size:'classic', qty:1 };
+  const related = PRODUCTS.filter(x => x.cat === p.cat && x.id !== p.id).concat(PRODUCTS.filter(x => x.cat !== p.cat)).slice(0, 3);
+  return `
+  <div class="wrap">
+    <div class="pdp">
+      <div class="pdp-visual fade-in">
+        <div class="arch-in"></div><div class="plinth"></div>
+        ${candle(p, { cls:'pdp-candle' })}
+        <span class="burn-badge" id="pdpBurnBadge" style="top:20px;left:20px">${ICON.flame}${burnOf(p,'classic')} hr burn</span>
+      </div>
+      <div class="pdp-info fade-in" style="animation-delay:.1s">
+        <div class="crumbs"><a href="#/">Home</a> / <a href="#/shop">Shop</a> / <a href="#/shop/${p.cat.toLowerCase()}">${p.cat}</a></div>
+        <span class="eyebrow">${p.cat} Collection</span>
+        <h1>${esc(p.name)}</h1>
+        <div class="rating-row"><span class="stars">${stars(p.rating)}</span><span>${p.rating} · ${p.reviews} reviews</span></div>
+        <div class="pdp-price"><span class="price" id="pdpPrice">${inr(priceOf(p,'classic'))}</span><span class="tax-note">+ GST · calculated at checkout</span></div>
+        <p class="pdp-desc">${esc(p.desc)}</p>
+
+        <div class="label-row"><span class="label">Jar Size</span><span class="tax-note" id="pdpSizeNote">Classic · 320 g · ~${burnOf(p,'classic')} hours</span></div>
+        <div class="sizes" role="radiogroup" aria-label="Jar size">
+          ${SIZES.map(s => `<button class="size-opt ${s.key === 'classic' ? 'active' : ''}" data-size="${s.key}" role="radio" aria-checked="${s.key === 'classic'}">
+            <div class="jar-ico"><i style="width:${s.bar[0]}px;height:${s.bar[1]}px"></i></div>
+            <b>${s.label}</b><span>${s.weight} · ${burnOf(p, s.key)}h</span><span style="color:var(--ink);font-weight:500;margin-top:4px">${inr(priceOf(p, s.key))}</span>
+          </button>`).join('')}
+        </div>
+
+        <div class="label" style="margin-bottom:12px">Quantity</div>
+        <div class="buy-row">
+          <div class="stepper"><button data-pdpq="-1" aria-label="Decrease quantity">−</button><output id="pdpQty">1</output><button data-pdpq="1" aria-label="Increase quantity">+</button></div>
+          <button class="btn btn-outline" data-action="pdp-add" data-id="${p.id}">Add to Cart</button>
+          <button class="btn btn-primary" data-action="buy-now" data-id="${p.id}">Buy Now</button>
+        </div>
+
+        <div class="perks">
+          <div class="perk">${ICON.truck}Free shipping over ${inr(FREE_SHIP)}</div>
+          <div class="perk">${ICON.gift}Complimentary gift box</div>
+          <div class="perk">${ICON.return}7-day easy returns</div>
+        </div>
+
+        <div class="pyramid-wrap">
+          <div class="gold-rule"><span class="eyebrow">Olfactory Profile</span></div>
+          <h3>The Scent Pyramid</h3>
+          <div class="pyramid">
+            <div class="tier top"><span class="t-label">Top</span><span class="t-notes">${p.notes.top.join(' · ')}</span><small>First 15 minutes</small></div>
+            <div class="tier heart"><span class="t-label">Heart</span><span class="t-notes">${p.notes.heart.join(' · ')}</span><small>The soul of the scent</small></div>
+            <div class="tier base"><span class="t-label">Base</span><span class="t-notes">${p.notes.base.join(' · ')}</span><small>Lingers for hours</small></div>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <details open><summary>Ingredients &amp; Craft</summary><p>Natural soy &amp; coconut wax blend, IFRA-compliant fine fragrance oils with essential oils, lead-free unbleached cotton wick. Hand-poured into reusable glass and cured for 14 days.</p></details>
+          <details><summary>Burning Ritual</summary><ul><li>On first light, burn 2–3 hours until the melt pool reaches the edges.</li><li>Trim the wick to 5 mm before every burn.</li><li>Never burn for more than 4 hours at a time.</li><li>Stop when 1 cm of wax remains.</li></ul></details>
+          <details><summary>Shipping &amp; Returns</summary><p>Dispatched within 24–48 hours. Delivered in 3–6 working days across India. Unused candles may be returned within 7 days.</p></details>
+        </div>
+      </div>
+    </div>
+    <div style="padding-bottom:90px">
+      <div class="section-head" style="margin-bottom:36px"><span class="eyebrow">Pairs Beautifully With</span><h2>You May Also Love</h2></div>
+      <div class="grid cols-3">${related.map(productCard).join('')}</div>
+    </div>
+  </div>`;
+}
+function updatePdp(p) {
+  const s = sizeOf(pdp.size);
+  $('#pdpPrice').textContent = inr(priceOf(p, pdp.size) * pdp.qty);
+  $('#pdpQty').textContent = pdp.qty;
+  $('#pdpSizeNote').textContent = `${s.label} · ${s.weight} · ~${burnOf(p, pdp.size)} hours`;
+  $('#pdpBurnBadge').innerHTML = `${ICON.flame}${burnOf(p, pdp.size)} hr burn`;
+  $('.pdp-candle').style.transform = `scale(${s.scale / .9})`;
+  $$('.size-opt').forEach(b => { const on = b.dataset.size === pdp.size; b.classList.toggle('active', on); b.setAttribute('aria-checked', on); });
+}
+
+function field(id, label, opts = {}) {
+  const { type = 'text', full = false, placeholder = '', attrs = '', prefix = '' } = opts;
+  const val = esc(form[id] || '');
+  const input = `<input id="f-${id}" name="${id}" type="${type}" placeholder="${placeholder}" value="${val}" ${attrs}>`;
+  return `<div class="field ${full ? 'full' : ''}" data-field="${id}">
+    <label for="f-${id}">${label}</label>
+    ${prefix ? `<div class="input-prefix"><span>${prefix}</span>${input}</div>` : input}
+    <small class="err"></small></div>`;
+}
+
+function Checkout() {
+  if (!cart.length) return `
+    <section class="page-hero"><div class="wrap"><h1>Checkout</h1></div></section>
+    <div class="wrap empty">${ICON.bag}<h3>Your bag is empty</h3><p>Add a candle or two to begin checkout.</p><a href="#/shop" class="btn btn-primary" style="margin-top:22px">Shop Candles</a></div>`;
+  return `
+  <section class="page-hero" style="padding:40px 0 34px">
+    <div class="wrap">
+      <h1 style="margin-top:0">Secure Checkout</h1>
+      <div class="steps"><span class="st on"><i>1</i>Bag</span><span class="sep"></span><span class="st on"><i>2</i>Delivery &amp; Payment</span><span class="sep"></span><span class="st"><i>3</i>Confirmation</span></div>
+    </div>
+  </section>
+  <div class="wrap checkout">
+    <div>
+      <form class="panel" id="addrForm" novalidate>
+        <div class="panel-title"><span class="num">1</span><h2>Delivery Address</h2></div>
+        <div class="form-grid">
+          ${field('name', 'Full Name', { placeholder:'Priya Sharma', attrs:'autocomplete="name"' })}
+          ${field('phone', 'Mobile Number', { type:'tel', prefix:'+91', placeholder:'98765 43210', attrs:'inputmode="numeric" maxlength="11" autocomplete="tel-national"' })}
+          ${field('email', 'Email Address', { type:'email', full:true, placeholder:'priya@example.com', attrs:'autocomplete="email"' })}
+          ${field('line1', 'Flat, House No., Building', { full:true, placeholder:'Flat 402, Lotus Residency', attrs:'autocomplete="address-line1"' })}
+          ${field('line2', 'Area, Street, Landmark', { full:true, placeholder:'MG Road, near City Mall', attrs:'autocomplete="address-line2"' })}
+          ${field('city', 'City', { placeholder:'Jaipur', attrs:'autocomplete="address-level2"' })}
+          ${field('pin', 'PIN Code', { placeholder:'302001', attrs:'inputmode="numeric" maxlength="6" autocomplete="postal-code"' })}
+          <div class="field full" data-field="state">
+            <label for="f-state">State</label>
+            <select id="f-state" name="state"><option value="">Select state</option>${STATES.map(s => `<option ${form.state === s ? 'selected' : ''}>${s}</option>`).join('')}</select>
+            <small class="err"></small>
+          </div>
+        </div>
+      </form>
+
+      <div class="panel" id="payPanel">
+        <div class="panel-title"><span class="num">2</span><h2>Payment Method</h2></div>
+        <div class="pay-tabs" role="tablist">
+          <button class="pay-tab ${payMethod==='card'?'active':''}" data-pay="card" role="tab">${ICON.card}Credit / Debit Card</button>
+          <button class="pay-tab ${payMethod==='upi'?'active':''}" data-pay="upi" role="tab">${ICON.upi}UPI ID</button>
+          <button class="pay-tab ${payMethod==='cod'?'active':''}" data-pay="cod" role="tab">${ICON.cash}Cash on Delivery</button>
+        </div>
+
+        <div class="pay-panel ${payMethod==='card'?'active':''}" data-panel="card">
+          <div class="card-preview" aria-hidden="true">
+            <div class="cp-top">Saanjh Privé</div>
+            <div class="brand" id="cpBrand">Card</div>
+            <div class="chip"></div>
+            <div class="cp-num" id="cpNum">•••• •••• •••• ••••</div>
+            <div class="cp-row"><div>Card Holder<b id="cpName">YOUR NAME</b></div><div style="text-align:right">Expires<b id="cpExp">MM/YY</b></div></div>
+          </div>
+          <div class="form-grid">
+            <div class="field full" data-field="cnum"><label for="f-cnum">Card Number</label><input id="f-cnum" inputmode="numeric" placeholder="1234 5678 9012 3456" maxlength="19" autocomplete="cc-number"><small class="err"></small></div>
+            <div class="field full" data-field="cname"><label for="f-cname">Name on Card</label><input id="f-cname" placeholder="As printed on card" autocomplete="cc-name"><small class="err"></small></div>
+            <div class="field" data-field="cexp"><label for="f-cexp">Expiry (MM/YY)</label><input id="f-cexp" inputmode="numeric" placeholder="08/29" maxlength="5" autocomplete="cc-exp"><small class="err"></small></div>
+            <div class="field" data-field="ccvv"><label for="f-ccvv">CVV</label><input id="f-ccvv" type="password" inputmode="numeric" placeholder="•••" maxlength="4" autocomplete="cc-csc"><small class="err"></small></div>
+          </div>
+          <p class="hint">${ICON.lock} Demo mode — try 4111 1111 1111 1111 with any future expiry.</p>
+        </div>
+
+        <div class="pay-panel ${payMethod==='upi'?'active':''}" data-panel="upi">
+          <div class="label" style="margin-bottom:10px">Pay with your UPI app</div>
+          <div class="upi-apps">
+            <button class="upi-app" data-upi="@okaxis">Google Pay</button>
+            <button class="upi-app" data-upi="@ybl">PhonePe</button>
+            <button class="upi-app" data-upi="@paytm">Paytm</button>
+            <button class="upi-app" data-upi="@upi">BHIM</button>
+          </div>
+          <div class="upi-row">
+            <div class="field" data-field="upi"><label for="f-upi">UPI ID</label><input id="f-upi" placeholder="yourname@okaxis" autocomplete="off"><small class="err"></small></div>
+            <button class="verify-btn" data-action="verify-upi" type="button">Verify</button>
+          </div>
+          <div class="verified" id="upiOk">${ICON.check}<span id="upiOkText"></span></div>
+          <p class="hint">${ICON.lock} You’ll receive a payment request on your UPI app to approve.</p>
+        </div>
+
+        <div class="pay-panel ${payMethod==='cod'?'active':''}" data-panel="cod">
+          <div class="cod-box">
+            <p><b>Pay when your candles arrive.</b> Cash or UPI accepted at the doorstep.</p>
+            <p style="margin-top:8px">A handling fee of <b>${inr(COD_FEE)}</b> applies to Cash on Delivery orders. Available for orders up to ₹15,000.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="panel summary" id="summary"></aside>
+  </div>`;
+}
+
+function renderSummary() {
+  const el = $('#summary'); if (!el) return;
+  if (!cart.length) { router(); return; }
+  const t = totals();
+  const placeLabel = payMethod === 'cod' ? `Place Order · ${inr(t.total)}` : `Pay ${inr(t.total)}`;
+  el.innerHTML = `
+    <div class="panel-title" style="margin-bottom:10px"><h2>Order Summary</h2></div>
+    <div>${cart.map(l => { const p = byId(l.id), s = sizeOf(l.size); return `
+      <div class="line-item" style="animation:none">
+        <a href="#/product/${p.id}" class="li-thumb">${candle(p, { lit:false })}<span class="q">${l.qty}</span></a>
+        <div><div class="li-name" style="font-size:1.05rem">${esc(p.name)}</div><div class="li-meta" style="margin:2px 0 0">${s.label} · ${s.weight}</div>
+          <div class="stepper sm" style="display:inline-flex;margin-top:8px"><button data-dec="${keyOf(l.id,l.size)}" aria-label="Decrease">−</button><output>${l.qty}</output><button data-inc="${keyOf(l.id,l.size)}" aria-label="Increase">+</button></div>
+        </div>
+        <div class="li-price">${inr(priceOf(p, l.size) * l.qty)}</div>
+      </div>`; }).join('')}</div>
+    <form class="coupon" data-form="coupon">
+      <input id="couponIn" placeholder="Gift code (try DUSK10)" value="${coupon || ''}" aria-label="Coupon code">
+      <button type="submit">${coupon ? 'Remove' : 'Apply'}</button>
+    </form>
+    ${shipBarHTML(t.sub, true)}
+    <div class="totals" style="margin-top:18px">
+      <div><span class="muted">Subtotal (${t.count} item${t.count>1?'s':''})</span><span>${inr(t.sub)}</span></div>
+      ${t.discount ? `<div><span class="muted">Discount (${coupon})</span><span class="free">− ${inr(t.discount)}</span></div>` : ''}
+      <div><span class="muted">GST (${Math.round(GST_RATE*100)}%)</span><span>${inr(t.gst)}</span></div>
+      <div><span class="muted">Shipping</span><span class="${t.ship ? '' : 'free'}">${t.ship ? inr(t.ship) : 'Free'}</span></div>
+      ${t.cod ? `<div><span class="muted">COD handling</span><span>${inr(t.cod)}</span></div>` : ''}
+      <div class="grand"><span>Total</span><span>${inr(t.total)}</span></div>
+    </div>
+    <button class="btn btn-primary btn-block" data-action="place-order" id="placeBtn">${ICON.lock} ${placeLabel}</button>
+    <div class="secure">${ICON.lock} 256-bit SSL encrypted · PCI-DSS compliant</div>`;
+}
+
+function shipBarHTML(sub, compact = false) {
+  const left = FREE_SHIP - sub;
+  const pct = Math.min(100, (sub / FREE_SHIP) * 100);
+  const msg = left > 0 ? `You’re <b>${inr(left)}</b> away from <b>free shipping</b>` : `${ICON.check.replace('<svg','<svg style="display:inline;vertical-align:-3px"')} You’ve unlocked <b>complimentary shipping</b>`;
+  return `<div class="ship-bar ${left <= 0 ? 'done' : ''}" ${compact ? 'style="border-radius:10px;border:1px solid var(--line)"' : ''}>${msg}<div class="progress"><i style="width:${pct}%"></i></div></div>`;
+}
+
+function Confirm() {
+  if (!lastOrder) return `<div class="wrap empty" style="padding:100px 0"><h3>No recent order</h3><a href="#/shop" class="btn btn-primary" style="margin-top:20px">Shop Candles</a></div>`;
+  const o = lastOrder, a = o.addr;
+  const payLabel = { card:`Card ending ${o.payRef}`, upi:`UPI · ${o.payRef}`, cod:'Cash on Delivery' }[o.method];
+  return `
+  <div class="wrap confirm">
+    <div class="seal"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#E3C98E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <span class="eyebrow">Order ${o.method === 'cod' ? 'Placed' : 'Confirmed'}</span>
+    <h1>Thank you, ${esc(a.name.split(' ')[0])}.</h1>
+    <p class="lead">Your candles are being prepared in our Jaipur atelier. A confirmation has been sent to <b>${esc(a.email)}</b> and updates will follow on +91 ${esc(a.phone)}.</p>
+
+    <div class="timeline">
+      <div class="tl done"><i></i>Placed</div><div class="tl"><i></i>Packed</div><div class="tl"><i></i>Shipped</div><div class="tl"><i></i>Delivered</div>
+    </div>
+
+    <div class="order-card">
+      <div class="order-meta">
+        <div><span>Order No.</span><b>${o.id}</b></div>
+        <div><span>Date</span><b>${o.date}</b></div>
+        <div><span>Arriving by</span><b>${o.eta}</b></div>
+        <div><span>Total</span><b>${inr(o.t.total)}</b></div>
+      </div>
+      <div class="order-body">
+        <div>
+          <h4>Items</h4>
+          ${o.items.map(l => { const p = byId(l.id), s = sizeOf(l.size); return `
+            <div class="line-item" style="grid-template-columns:56px 1fr auto;padding:12px 0">
+              <div class="li-thumb" style="width:56px;height:62px">${candle(p, { lit:false })}</div>
+              <div><div class="li-name" style="font-size:1.05rem">${esc(p.name)}</div><div class="li-meta">${s.label} · ${s.weight} · Qty ${l.qty}</div></div>
+              <div class="li-price">${inr(priceOf(p, l.size) * l.qty)}</div>
+            </div>`; }).join('')}
+          <div class="totals" style="margin-top:16px">
+            <div><span class="muted">Subtotal</span><span>${inr(o.t.sub)}</span></div>
+            ${o.t.discount ? `<div><span class="muted">Discount</span><span class="free">− ${inr(o.t.discount)}</span></div>` : ''}
+            <div><span class="muted">GST (${Math.round(GST_RATE*100)}%)</span><span>${inr(o.t.gst)}</span></div>
+            <div><span class="muted">Shipping</span><span class="${o.t.ship ? '' : 'free'}">${o.t.ship ? inr(o.t.ship) : 'Free'}</span></div>
+            ${o.t.cod ? `<div><span class="muted">COD handling</span><span>${inr(o.t.cod)}</span></div>` : ''}
+            <div class="grand"><span>${o.method === 'cod' ? 'Payable on delivery' : 'Paid'}</span><span>${inr(o.t.total)}</span></div>
+          </div>
+        </div>
+        <div>
+          <h4>Delivering to</h4>
+          <address><b>${esc(a.name)}</b><br>${esc(a.line1)}${a.line2 ? '<br>' + esc(a.line2) : ''}<br>${esc(a.city)}, ${esc(a.state)} – ${esc(a.pin)}<br>+91 ${esc(a.phone)}</address>
+          <h4 style="margin-top:22px">Payment</h4>
+          <address>${payLabel}<br><span style="color:var(--muted);font-size:.8rem">${o.method === 'cod' ? 'Keep exact change handy' : 'Transaction ID ' + o.txn}</span></address>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a href="#/shop" class="btn btn-primary">Continue Shopping</a>
+      <button class="btn btn-outline" data-action="print">Print Receipt</button>
+    </div>
+  </div>`;
+}
+
+/* =========================================================
+   CART DRAWER
+   ========================================================= */
+function renderCart(bump = false) {
+  const t = totals();
+  const badge = $('#cartBadge');
+  badge.textContent = t.count;
+  badge.style.display = t.count ? 'grid' : 'none';
+  if (bump) { badge.classList.remove('bump'); void badge.offsetWidth; badge.classList.add('bump'); }
+  $('#drawerCount').textContent = t.count ? `(${t.count})` : '';
+  const body = $('#drawerBody');
+  if (!cart.length) {
+    body.innerHTML = `<div class="empty">${ICON.bag}<h3>Your bag is empty</h3><p>Let’s find a scent for your evenings.</p><a href="#/shop" class="btn btn-primary" style="margin-top:22px" data-action="close-cart">Explore Candles</a></div>`;
+    return;
+  }
+  body.innerHTML = `
+    ${shipBarHTML(t.sub)}
+    <div class="drawer-items">${cart.map(l => { const p = byId(l.id), s = sizeOf(l.size), k = keyOf(l.id, l.size); return `
+      <div class="line-item">
+        <a href="#/product/${p.id}" class="li-thumb">${candle(p, { lit:false })}</a>
+        <div>
+          <div class="li-name">${esc(p.name)}</div>
+          <div class="li-meta">${s.label} · ${s.weight} · ${burnOf(p, l.size)}h burn</div>
+          <div class="stepper sm" style="display:inline-flex"><button data-dec="${k}" aria-label="Decrease">−</button><output>${l.qty}</output><button data-inc="${k}" aria-label="Increase">+</button></div>
+        </div>
+        <div class="li-right"><span class="li-price">${inr(priceOf(p, l.size) * l.qty)}</span><button class="remove" data-remove="${k}">Remove</button></div>
+      </div>`; }).join('')}</div>
+    <div class="drawer-foot">
+      <div class="totals">
+        <div><span class="muted">Subtotal</span><span>${inr(t.sub)}</span></div>
+        ${t.discount ? `<div><span class="muted">Discount (${coupon})</span><span class="free">− ${inr(t.discount)}</span></div>` : ''}
+        <div><span class="muted">GST (${Math.round(GST_RATE*100)}%)</span><span>${inr(t.gst)}</span></div>
+        <div><span class="muted">Shipping</span><span class="${t.ship ? '' : 'free'}">${t.ship ? inr(t.ship) : 'Free'}</span></div>
+        <div class="grand"><span>Estimated Total</span><span>${inr(t.total - t.cod)}</span></div>
+      </div>
+      <a href="#/checkout" class="btn btn-primary btn-block">${ICON.lock} Secure Checkout</a>
+      <button class="btn btn-block" style="margin-top:6px;color:var(--muted)" data-action="close-cart">Continue Shopping</button>
+    </div>`;
+}
+function openCart() { renderCart(); $('#drawer').classList.add('open'); $('#overlay').classList.add('open'); $('#drawer').setAttribute('aria-hidden','false'); document.body.classList.add('lock'); }
+function closeCart() { $('#drawer').classList.remove('open'); $('#overlay').classList.remove('open'); $('#drawer').setAttribute('aria-hidden','true'); document.body.classList.remove('lock'); }
+
+/* =========================================================
+   VALIDATION
+   ========================================================= */
+const luhn = n => { let s = 0, d = false; for (let i = n.length - 1; i >= 0; i--) { let x = +n[i]; if (d) { x *= 2; if (x > 9) x -= 9; } s += x; d = !d; } return s % 10 === 0; };
+function cardBrand(n) {
+  if (/^4/.test(n)) return 'Visa';
+  if (/^(5[1-5]|2[2-7])/.test(n)) return 'Mastercard';
+  if (/^(60|65|81|82|508)/.test(n)) return 'RuPay';
+  if (/^3[47]/.test(n)) return 'Amex';
+  return 'Card';
+}
+const rules = {
+  name:  v => v.trim().length >= 3 || 'Please enter your full name',
+  phone: v => /^[6-9]\d{9}$/.test(v.replace(/\s/g, '')) || 'Enter a valid 10-digit mobile number',
+  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || 'Enter a valid email address',
+  line1: v => v.trim().length >= 4 || 'Please enter your house / flat details',
+  city:  v => v.trim().length >= 2 || 'Please enter your city',
+  pin:   v => /^[1-9]\d{5}$/.test(v) || 'Enter a valid 6-digit PIN code',
+  state: v => !!v || 'Please select your state',
+  cnum:  v => { const n = v.replace(/\s/g, ''); return (n.length >= 13 && luhn(n)) || 'Enter a valid card number'; },
+  cname: v => v.trim().length >= 3 || 'Enter the name on your card',
+  cexp:  v => { const m = /^(0[1-9]|1[0-2])\/(\d{2})$/.exec(v); if (!m) return 'Use MM/YY format'; const now = new Date(); const exp = new Date(2000 + +m[2], +m[1], 0, 23, 59); return exp >= now || 'This card has expired'; },
+  ccvv:  v => /^\d{3,4}$/.test(v) || 'Enter a 3 or 4-digit CVV',
+  upi:   v => /^[\w.\-]{2,256}@[a-zA-Z]{2,64}$/.test(v.trim()) || 'Enter a valid UPI ID, e.g. name@okaxis',
+};
+function validate(key) {
+  const fEl = $(`[data-field="${key}"]`); if (!fEl) return true;
+  const input = $(`#f-${key}`);
+  const res = rules[key] ? rules[key](input.value) : true;
+  const ok = res === true;
+  fEl.classList.toggle('invalid', !ok);
+  $('.err', fEl).textContent = ok ? '' : res;
+  input.setAttribute('aria-invalid', !ok);
+  return ok;
+}
+
+/* =========================================================
+   ORDER
+   ========================================================= */
+function placeOrder() {
+  const addrKeys = ['name','phone','email','line1','city','pin','state'];
+  const payKeys = payMethod === 'card' ? ['cnum','cname','cexp','ccvv'] : payMethod === 'upi' ? ['upi'] : [];
+  const bad = [...addrKeys, ...payKeys].filter(k => !validate(k));
+  if (bad.length) {
+    const first = $(`#f-${bad[0]}`);
+    first.scrollIntoView({ behavior:'smooth', block:'center' });
+    setTimeout(() => first.focus({ preventScroll:true }), 400);
+    toast('Please check the highlighted fields');
+    return;
+  }
+  if (payMethod === 'cod' && totals().total > 15000) { toast('Cash on Delivery is available up to ₹15,000'); return; }
+
+  const btn = $('#placeBtn');
+  btn.disabled = true;
+  btn.innerHTML = `<span class="spinner"></span> ${payMethod === 'cod' ? 'Placing order…' : 'Processing payment…'}`;
+
+  setTimeout(() => {
+    const t = totals();
+    const now = new Date();
+    const eta = new Date(now); eta.setDate(eta.getDate() + 5);
+    const fmt = d => d.toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' });
+    const payRef = payMethod === 'card' ? $('#f-cnum').value.replace(/\s/g,'').slice(-4) : payMethod === 'upi' ? $('#f-upi').value.trim() : '';
+    lastOrder = {
+      id: 'SJ' + now.getFullYear().toString().slice(2) + Math.floor(100000 + Math.random() * 900000),
+      txn: 'TXN' + Date.now().toString(36).toUpperCase(),
+      date: fmt(now), eta: fmt(eta), method: payMethod, payRef,
+      items: cart.map(l => ({ ...l })), t, addr: { ...form },
+    };
+    store.set('saanjh_order', lastOrder);
+    cart = []; coupon = null; upiVerified = false; saveCart(); renderCart();
+    location.hash = '#/order';
+  }, 1600);
+}
+
+/* =========================================================
+   ROUTER
+   ========================================================= */
+function route() {
+  const parts = location.hash.replace(/^#\/?/, '').split('/');
+  return { name: parts[0] || 'home', arg: parts[1] };
+}
+function router() {
+  const { name, arg } = route();
+  const app = $('#app');
+  const views = { home: Home, shop: () => Shop(arg), product: () => Product(arg), checkout: Checkout, order: Confirm };
+  app.innerHTML = (views[name] || Home)();
+  window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+  closeCart();
+  $('#mobileNav').classList.remove('open');
+  $$('.nav-links a').forEach(a => a.classList.toggle('active',
+    (a.dataset.nav === '' && name === 'home') || (a.dataset.nav === 'shop' && name === 'shop' && !arg) || (a.dataset.nav === 'woody' && name === 'shop' && !!arg)));
+  document.title = { home:'Saanjh — Luxury Hand-Poured Candles', shop:'Shop Candles — Saanjh', product:(byId(arg)?.name || 'Candle') + ' — Saanjh', checkout:'Checkout — Saanjh', order:'Order Confirmed — Saanjh' }[name] || 'Saanjh';
+
+  if (name === 'shop') { $('#sortSel').value = shopSort; renderShopGrid(); }
+  if (name === 'checkout' && cart.length) { renderSummary(); bindCheckout(); }
+}
+
+function bindCheckout() {
+  // Address persistence + live validation
+  $$('#addrForm input, #addrForm select').forEach(el => {
+    el.addEventListener('input', () => {
+      if (el.name === 'phone' || el.name === 'pin') el.value = el.value.replace(/[^\d ]/g, '');
+      form[el.name] = el.value.trim(); store.set('saanjh_addr', form);
+      if ($(`[data-field="${el.name}"]`).classList.contains('invalid')) validate(el.name);
+    });
+    el.addEventListener('blur', () => { if (el.value) validate(el.name); });
+    el.addEventListener('change', () => { form[el.name] = el.value; store.set('saanjh_addr', form); });
+  });
+  // Card formatting + live preview
+  const cnum = $('#f-cnum'), cname = $('#f-cname'), cexp = $('#f-cexp'), ccvv = $('#f-ccvv');
+  cnum.addEventListener('input', () => {
+    const d = cnum.value.replace(/\D/g, '').slice(0, 16);
+    cnum.value = d.replace(/(.{4})/g, '$1 ').trim();
+    $('#cpNum').textContent = (d + '•'.repeat(16 - d.length)).replace(/(.{4})/g, '$1 ').trim();
+    $('#cpBrand').textContent = cardBrand(d);
+  });
+  cname.addEventListener('input', () => { $('#cpName').textContent = cname.value.toUpperCase() || 'YOUR NAME'; });
+  cexp.addEventListener('input', e => {
+    let d = cexp.value.replace(/\D/g, '').slice(0, 4);
+    if (d.length === 1 && +d > 1) d = '0' + d;
+    cexp.value = d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2) : (d.length === 2 && e.inputType !== 'deleteContentBackward' ? d + '/' : d);
+    $('#cpExp').textContent = cexp.value || 'MM/YY';
+  });
+  ccvv.addEventListener('input', () => { ccvv.value = ccvv.value.replace(/\D/g, ''); });
+  [cnum, cname, cexp, ccvv].forEach(el => {
+    const k = el.id.slice(2);
+    el.addEventListener('blur', () => { if (el.value) validate(k); });
+    el.addEventListener('input', () => { if ($(`[data-field="${k}"]`).classList.contains('invalid')) validate(k); });
+  });
+  const upi = $('#f-upi');
+  upi.addEventListener('input', () => { upiVerified = false; $('#upiOk').classList.remove('show'); $$('.upi-app').forEach(b => b.classList.remove('active')); });
+}
+
+/* =========================================================
+   EVENTS (delegated)
+   ========================================================= */
+document.addEventListener('click', e => {
+  const t = e.target.closest('button, a, [data-action]');
+  if (!t) return;
+  const d = t.dataset;
+
+  if (d.action === 'menu') return $('#mobileNav').classList.toggle('open');
+  if (d.action === 'open-cart') return openCart();
+  if (d.action === 'close-cart') { if (t.tagName !== 'A') e.preventDefault(); return closeCart(); }
+  if (d.action === 'print') return window.print();
+
+  if (d.quick) {
+    e.preventDefault();
+    const p = byId(d.quick);
+    addToCart(p.id, 'classic', 1);
+    return toast(`<b>${esc(p.name)}</b> (Classic) added`, 'View bag', openCart);
+  }
+  if (d.size && t.classList.contains('size-opt')) { pdp.size = d.size; return updatePdp(byId(route().arg)); }
+  if (d.pdpq) { pdp.qty = Math.max(1, Math.min(10, pdp.qty + +d.pdpq)); return updatePdp(byId(route().arg)); }
+  if (d.action === 'pdp-add') { addToCart(d.id, pdp.size, pdp.qty); return openCart(); }
+  if (d.action === 'buy-now') { addToCart(d.id, pdp.size, pdp.qty); location.hash = '#/checkout'; return; }
+
+  if (d.inc) { const l = cart.find(x => keyOf(x.id, x.size) === d.inc); return setQty(d.inc, l.qty + 1); }
+  if (d.dec) { const l = cart.find(x => keyOf(x.id, x.size) === d.dec); return setQty(d.dec, l.qty - 1); }
+  if (d.remove) { const p = byId(d.remove.split('|')[0]); setQty(d.remove, 0); return toast(`${esc(p.name)} removed`); }
+
+  if (d.pay) {
+    payMethod = d.pay;
+    $$('.pay-tab').forEach(b => b.classList.toggle('active', b.dataset.pay === payMethod));
+    $$('.pay-panel').forEach(p => p.classList.toggle('active', p.dataset.panel === payMethod));
+    return renderSummary();
+  }
+  if (d.upi) {
+    const inp = $('#f-upi');
+    const handle = (inp.value.split('@')[0] || (form.name || 'yourname').toLowerCase().replace(/[^a-z0-9]/g, '')) ;
+    inp.value = handle + d.upi;
+    $$('.upi-app').forEach(b => b.classList.toggle('active', b === t));
+    upiVerified = false; $('#upiOk').classList.remove('show');
+    validate('upi'); return inp.focus();
+  }
+  if (d.action === 'verify-upi') {
+    if (!validate('upi')) return;
+    t.innerHTML = '<span class="spinner" style="border-top-color:var(--crimson);border-color:rgba(139,30,36,.2);border-top-color:var(--crimson)"></span>';
+    setTimeout(() => {
+      t.textContent = 'Verified';
+      upiVerified = true;
+      $('#upiOkText').textContent = `Verified · ${(form.name || 'Account holder').toUpperCase()}`;
+      $('#upiOk').classList.add('show');
+    }, 900);
+    return;
+  }
+  if (d.action === 'place-order') return placeOrder();
+});
+
+document.addEventListener('change', e => {
+  if (e.target.id === 'sortSel') { shopSort = e.target.value; renderShopGrid(); }
+});
+
+document.addEventListener('submit', e => {
+  const f = e.target.dataset.form;
+  if (f === 'news') { e.preventDefault(); e.target.reset(); toast('Welcome to The Dusk Letter'); }
+  if (f === 'coupon') {
+    e.preventDefault();
+    if (coupon) { coupon = null; toast('Gift code removed'); }
+    else {
+      const code = $('#couponIn').value.trim().toUpperCase();
+      if (COUPONS[code]) { coupon = code; toast(`${code} applied — ${COUPONS[code] * 100}% off`); }
+      else toast('That code isn’t valid. Try DUSK10');
+    }
+    renderSummary(); renderCart();
+  }
+});
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCart(); });
+window.addEventListener('hashchange', router);
+
+renderCart();
+router();
+</script>
+</body>
+</html>
